@@ -22,4 +22,25 @@ public class AppDbContext : IdentityDbContext<AppUser>
     {
 
     }
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+        builder.Entity<ProjectMember>()
+    .HasIndex(pm => new { pm.ProjectId, pm.UserId })
+    .IsUnique();
+
+
+        builder.Entity<TaskLabel>()
+    .HasIndex(tl => new { tl.TaskId, tl.LabelId })
+    .IsUnique();
+
+        builder.Entity<Project>()
+        .HasOne(p => p.Owner)
+        .WithMany()
+        .HasForeignKey(p => p.OwnerId)
+        .OnDelete(DeleteBehavior.Restrict);
+
+
+    }
+
 }
