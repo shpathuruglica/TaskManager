@@ -20,13 +20,16 @@ public class TaskItem
 {
     public int Id { get; set; }
     public int ProjectId { get; set; }
+    public Project Project {get;set;}=null!;
 
     public int? SprintId { get; set; }
+    public Sprint? Sprint {get;set;}
     public string Title { get; set; } = string.Empty;
     public string? Description { get; set; }
     public TaskPriority Priority { get; set; }
     public TaskItemStatus Status { get; set; }
     public string? AssignedToId { get; set; }
+    public AppUser? AssignedTo{get;set;}
     public DateTime? DueDate { get; set; }
     public DateTime CreatedAt { get; set; }
 

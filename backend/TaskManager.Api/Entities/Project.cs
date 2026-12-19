@@ -23,4 +23,5 @@ public class Project
     public ProjectStatus Status { get; set; }
 
     public string OwnerId { get; set; } = string.Empty;
+    public AppUser Owner {get;set;}=null!;
 }
