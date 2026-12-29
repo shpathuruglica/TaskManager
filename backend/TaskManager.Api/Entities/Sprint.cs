@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 namespace TaskManager.Api.Entities;
 
 public enum SprintStatus
@@ -10,10 +11,11 @@ public enum SprintStatus
 
 public class Sprint
 {
-    
+
     public int Id { get; set; }
     public int ProjectId { get; set; }
-    public Project Project{get;set;}=null!;
+    public Project Project { get; set; } = null!;
+    [MaxLength(100)]
     public string Name { get; set; } = string.Empty;
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
